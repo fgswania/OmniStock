@@ -8,11 +8,13 @@ class DatabaseSeeder extends Seeder
 {
     /**
      * Seed the application's database.
+     * Order matters: roles must exist before the admin user is created.
      */
     public function run(): void
     {
         $this->call([
             RoleSeeder::class,
+            AdminSeeder::class,
         ]);
     }
 }
